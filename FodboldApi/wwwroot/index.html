@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fodboldspillere</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+<main id="app" v-cloak>
+    <h1>Fodboldspillere</h1>
+    <button @click="showPlayers = true">Vis alle spillere</button>
+
+    <section v-if="showPlayers">
+        <h2>Spillerliste</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                <tr><th>Id</th><th>Navn</th><th>Land</th><th>Trøjenummer</th><th>Handling</th></tr>
+                </thead>
+                <tbody>
+                <tr v-for="player in players" :key="player.id">
+                    <td>{{ player.id }}</td>
+                    <td>{{ player.name }}</td>
+                    <td>{{ player.country }}</td>
+                    <td>{{ player.shirtNumber }}</td>
+                    <td><button class="delete" @click="deletePlayer(player.id)" :aria-label="'Slet ' + player.name">Slet</button></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p v-if="players.length === 0">Der er ingen spillere i listen.</p>
+    </section>
+
+    <section>
+        <h2>Tilføj spiller</h2>
+        <form @submit.prevent="addPlayer">
+            <label for="name">Navn</label>
+            <input id="name" v-model.trim="newName" required>
+            <label for="country">Land</label>
+            <input id="country" v-model.trim="newCountry" required>
+            <label for="shirtNumber">Trøjenummer</label>
+            <input id="shirtNumber" type="number" min="1" step="1" v-model.number="newShirtNumber" required>
+            <button type="submit">Tilføj</button>
+        </form>
+        <p role="status">{{ message }}</p>
+    </section>
+
+    <!-- Opgave 8 tilføjer komponenter. Tabellen ovenfor er stadig med. -->
+    <section v-if="showPlayers">
+        <h2>Spillere vist med en Vue-komponent</h2>
+        <player-card v-for="player in players" :key="player.id" :player="player"></player-card>
+    </section>
+</main>
+<noscript>Du skal slå JavaScript til for at bruge siden.</noscript>
+</body>
+</html>

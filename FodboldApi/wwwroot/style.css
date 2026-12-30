@@ -1,0 +1,20 @@
+[v-cloak] { display: none; }
+body { font-family: Arial, sans-serif; background: #f0f3f5; color: #202c33; margin: 0; }
+main { max-width: 850px; margin: 30px auto; padding: 24px; background: white; border-radius: 6px; }
+section { margin-top: 30px; }
+h1, h2 { color: #24523b; }
+button { background: #286341; color: white; padding: 10px 16px; border: 0; border-radius: 4px; cursor: pointer; }
+button:hover { background: #1b482e; }
+button:focus-visible, input:focus-visible { outline: 3px solid #d88a00; outline-offset: 3px; }
+.delete { background: #a52c2c; }
+.delete:hover { background: #7d2020; }
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ccc; }
+th { background: #e7eee9; }
+form { display: flex; flex-direction: column; gap: 8px; max-width: 350px; }
+input { padding: 9px; border: 1px solid #888; border-radius: 3px; font: inherit; }
+form button { margin-top: 8px; }
+.player-card { border: 1px solid #bccbc1; border-radius: 4px; padding: 12px; margin-bottom: 10px; }
+.player-card h3 { margin-top: 0; }
+@media (max-width: 600px) { main { margin: 10px; padding: 16px; } }
