@@ -48,7 +48,6 @@
         <p role="status">{{ message }}</p>
     </section>
 
-    <!-- Opgave 8 tilføjer komponenter. Tabellen ovenfor er stadig med. -->
     <section v-if="showPlayers">
         <h2>Spillere vist med en Vue-komponent</h2>
         <player-card v-for="player in players" :key="player.id" :player="player"></player-card>

@@ -2,7 +2,6 @@ using FodboldApi.Models;
 
 namespace FodboldApi.Repositories;
 
-// Begge repositories skal have disse fire metoder.
 public interface IPlayersRepository
 {
     List<Player> GetAll();

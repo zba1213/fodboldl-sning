@@ -12,7 +12,6 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
-// Singleton betyder, at listen bevares mellem HTTP-kald.
 if (builder.Configuration.GetValue<bool>("UseDatabase"))
 {
     string databasePath = Path.Combine(builder.Environment.ContentRootPath, "players.db");

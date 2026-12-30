@@ -14,7 +14,6 @@ public class PlayersDbRepository : IPlayersRepository
         using var connection = new SqliteConnection(_connectionString);
         connection.Open();
         using var command = connection.CreateCommand();
-        // Kun en ny database får startdata. En tom tabel skal forblive tom.
         command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'Players'";
         bool tableExists = Convert.ToInt32(command.ExecuteScalar()) > 0;
         command.CommandText = """
